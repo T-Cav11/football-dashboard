@@ -24,12 +24,6 @@ Browse ranked leaderboards by league, stat, and season:
 
 ---
 
-## Screenshots
-
-> Add screenshots here after deployment
-
----
-
 ## Getting Started
 
 ### Prerequisites
