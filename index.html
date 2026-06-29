@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Player Stats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-badge">⚽ Football Dashboard</div>
+      <h1>Player Intelligence</h1>
+      <p class="subtitle">Search players, compare stats, and explore league leaders</p>
+    </header>
+
+    <!-- Mode tabs -->
+    <div class="tabs">
+      <button class="tab active" data-mode="single">Player Stats</button>
+      <button class="tab" data-mode="compare">Compare Players</button>
+      <button class="tab" data-mode="leaders">Stat Leaders</button>
+    </div>
+
+    <!-- Single player mode -->
+    <div id="singleMode">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="e.g. Mbappe, Haaland, Salah..." />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="results" class="results"></div>
+      <div id="statsPanel" class="stats-panel hidden"></div>
+    </div>
+
+    <!-- Stat Leaders mode -->
+    <div id="leadersMode" class="hidden">
+      <div class="leaders-filters">
+        <div class="filter-group">
+          <label>League</label>
+          <select id="leagueSelect">
+            <option value="39">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
+            <option value="140">🇪🇸 La Liga</option>
+            <option value="135">🇮🇹 Serie A</option>
+            <option value="78">🇩🇪 Bundesliga</option>
+            <option value="61">🇫🇷 Ligue 1</option>
+            <option value="2">🌍 Champions League</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Stat</label>
+          <select id="statSelect">
+            <option value="topscorers">⚽ Top Scorers</option>
+            <option value="topassists">🎯 Top Assists</option>
+            <option value="topyellowcards">🟨 Most Yellow Cards</option>
+            <option value="topredcards">🟥 Most Red Cards</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Season</label>
+          <select id="leagueSeasonSelect">
+            <option value="2024">2024/25</option>
+            <option value="2023">2023/24</option>
+            <option value="2022">2022/23</option>
+          </select>
+        </div>
+        <button id="leadersSearchBtn">Show Leaders</button>
+      </div>
+      <div id="leadersPanel"></div>
+    </div>
+
+    <!-- Compare mode -->
+    <div id="compareMode" class="hidden">
+      <div class="compare-searches">
+        <div class="compare-col">
+          <div class="search-bar">
+            <input type="text" id="searchInput1" placeholder="Player 1..." />
+            <button id="searchBtn1">Search</button>
+          </div>
+          <div id="results1" class="results"></div>
+          <div id="selectedPlayer1" class="selected-player hidden"></div>
+        </div>
+        <div class="vs-divider">VS</div>
+        <div class="compare-col">
+          <div class="search-bar">
+            <input type="text" id="searchInput2" placeholder="Player 2..." />
+            <button id="searchBtn2">Search</button>
+          </div>
+          <div id="results2" class="results"></div>
+          <div id="selectedPlayer2" class="selected-player hidden"></div>
+        </div>
+      </div>
+
+      <div class="season-selector" id="compareSeason" style="display:none">
+        <label>Season:</label>
+        <select id="compareSeasonSelect">
+          <option value="2024">2024/2025</option>
+          <option value="2023">2023/2024</option>
+          <option value="2022">2022/2023</option>
+        </select>
+      </div>
+
+      <div id="comparisonPanel" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- Create config.js locally with: const API_KEY = 'your_key'; -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
